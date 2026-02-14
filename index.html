@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="extra.css">
+
+<title>Hey baby &lt;3</title>
+
+<style>
+
+.heading {
+    font-family: "Lucida Handwriting";
+    font-size: 30px;
+}
+
+.h1txt {
+    text-align: center;
+}
+
+.page {
+    display: none;
+    text-align: center;
+    padding: 50px;
+}
+
+.active {
+    display: block;
+}
+
+.buttonopen {
+    background-color: #FF6F77;
+    color: white;              
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 10px 20px;
+    transition: 150ms ease;
+}
+
+.buttonyes {
+    background-color:forestgreen;
+    color:floralwhite;
+    font-size:18px;
+    border:none; 
+    cursor:pointer;
+    border-radius:5px;
+    padding: 10px 20px;
+    transition:150ms ease;
+}
+
+.buttonno {
+    background-color:darkred;
+    color:floralwhite;
+    font-size:18px;
+    border:none; 
+    cursor:pointer;
+    border-radius:5px;
+    padding: 10px 20px;
+    transition:150ms ease;}
+
+
+button:hover {
+    background-color: #FF8896;
+    transform: scale(1.1);
+}
+
+
+body {
+    background-image: url("https://i.pinimg.com/1200x/fc/92/40/fc9240091040fbed7f12a06173ef760a.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+}
+
+</style>
+
+<script>
+function changePage(currentId, nextId) {
+
+    document.getElementById(currentId).classList.remove("active");
+    document.getElementById(nextId).classList.add("active");
+
+    let newBg = document.getElementById(nextId).getAttribute("data-bg");
+
+    if(newBg){
+        document.body.style.backgroundImage = "url('" + newBg + "')";
+    }
+}
+
+let speedMultiplier = 1;
+
+document.addEventListener("mousemove", function(e) {
+
+    const button = document.getElementById("noButton");
+    const rect = button.getBoundingClientRect();
+
+    const buttonCenterX = rect.left + rect.width / 2;
+    const buttonCenterY = rect.top + rect.height / 2;
+
+    const distanceX = buttonCenterX - e.clientX;
+    const distanceY = buttonCenterY - e.clientY;
+
+    const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+
+    if (distance < 150) {
+
+        speedMultiplier += 0.05; // gets faster every time
+
+        moveAway(button, distanceX, distanceY);
+    }
+});
+
+function moveAway(button, dx, dy) {
+
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    let newX = button.offsetLeft + (dx * 0.2 * speedMultiplier);
+    let newY = button.offsetTop + (dy * 0.2 * speedMultiplier);
+
+    // Keep inside screen
+    if (newX < 0) newX = 0;
+    if (newX > maxX) {
+        newX = maxX;
+        shakeButton(button);
+    }
+
+    if (newY < 0) newY = 0;
+    if (newY > maxY) {
+        newY = maxY;
+        shakeButton(button);
+    }
+
+    button.style.left = newX + "px";
+    button.style.top = newY + "px";
+
+    // Shrinks slightly when scared
+    button.style.transform = "scale(0.9)";
+}
+
+function shakeButton(button) {
+    button.classList.add("shake");
+    setTimeout(() => {
+        button.classList.remove("shake");
+    }, 300);
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="page1" class="page active">
+
+<h1 class="heart-border" style="color:#FFDFAB; ">You've got a message!</h1>
+
+
+<div style="text-align:center; ">
+<img src="https://images.squarespace-cdn.com/content/v1/65f1732c281b5d294721c8dc/d1216b0e-113f-497e-be41-b75fde39a364/envelope-01-sticker.gif?format=500w" width="195px">
+</div>
+
+<button class="buttonopen" onclick="changePage('page1','page2')">
+Open it... :)
+</button>
+
+</div>
+
+<div id="page2" class=" page " data-bg="https://i.pinimg.com/originals/29/f4/5c/29f45c0081726c2d1e2f73f08a8721ce.gif">
+   <img src="https://i.pinimg.com/originals/be/5f/77/be5f7734ffa8c760c1c434268207b551.gif" width="300px" class="valentine-gif">
+   <br>
+    <h1 style="background-color:#D45D79;color:whitesmoke;display:inline-block; font-family:Lucida Handwriting">Will you do me the honour <br> of being my Valentine's please?</h1>
+    <br>
+<button class="buttonyes" id="yesButton" onclick="changePage('page2', 'page3')">Absolutely :D</button>
+<button class= "buttonno" id="noButton">No I hate you >:(</button>
+</div>
+
+<div id="page3" class= "page" data-bg="https://i.pinimg.com/originals/d7/f4/c8/d7f4c81124cc52624bd34184793b4ce1.gif">
+    <img src="https://i.pinimg.com/originals/52/eb/87/52eb8756927abf4de7b04d46134c8411.gif" width="400px" class="valentine-gif">
+    <br>
+    <h1 style="font-family:Lucida Handwriting; background-color: #faaed2; color: ghostwhite; display:inline-block;">YAAYY i knew you'd agree<br> mwahahahahah</h1>
+
+
+</body>
+</html>
+
